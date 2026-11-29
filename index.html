@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Universo ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="stars"></div>
+    <div class="hearts-container"></div>
+
+    <header>
+        <h2 class="logo">♡ Meu Bem</h2>
+
+        <nav>
+            <a href="index.html" class="active">Início</a>
+            <a href="cartas.html">Cartinhas</a>
+            <a href="lembrancas.html">Lembranças</a>
+            <a href="tempo.html">Nosso Tempo</a>
+        </nav>
+    </header>
+
+    <main class="home">
+
+        <div class="moon">🌙</div>
+
+        <p class="subtitle">UM UNIVERSO INTEIRO PARA VOCÊ</p>
+
+        <h1>
+            Bem-vinda ao nosso
+            <span>pequeno universo.</span>
+        </h1>
+
+        <p class="declaration">
+            Meu Bem, talvez o universo seja infinito,
+            mas entre todas as estrelas, planetas e possibilidades,
+            minha parte favorita sempre será você.
+        </p>
+
+        <a href="cartas.html" class="button">
+            Tenho algo para você ♡
+        </a>
+
+        <!-- Botão secreto -->
+        <button class="secret-button" onclick="openSecret()">
+            ✨ Um segredinho para você
+        </button>
+
+        <!-- Janela da surpresa -->
+        <div class="secret-modal" id="secretModal">
+            <div class="secret-content">
+
+                <button onclick="closeSecret()" class="close-letter">
+                    ×
+                </button>
+
+                <span class="big-heart">💗</span>
+
+                <h2>Um segredo, Meu Bem...</h2>
+
+                <p>
+                    Se você chegou até aqui, quero que saiba
+                    que esse pequeno universo foi criado pensando
+                    em você.
+
+                    Cada detalhe representa um pouquinho do
+                    carinho que sinto por você.
+
+                    Obrigado por fazer parte da minha história.
+                    Eu escolheria você em todos os universos. ♡
+                </p>
+
+                <small>Com amor, especialmente para você.</small>
+
+            </div>
+        </div>
+
+        <p class="footer-message">
+            Feito com amor, especialmente para você.
+        </p>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

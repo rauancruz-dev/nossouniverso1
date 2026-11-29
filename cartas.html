@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartinhas para Meu Bem ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="stars"></div>
+    <div class="hearts-container"></div>
+
+    <header>
+        <h2 class="logo">♡ Meu Bem</h2>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="cartas.html" class="active">Cartinhas</a>
+            <a href="lembrancas.html">Lembranças</a>
+            <a href="tempo.html">Nosso Tempo</a>
+        </nav>
+    </header>
+
+    <main class="letters-page">
+
+        <p class="subtitle">PEQUENOS PEDAÇOS DO MEU CORAÇÃO</p>
+
+        <h1>Cartinhas para <span>você ♡</span></h1>
+
+        <p class="letters-description">
+            Algumas coisas são difíceis de explicar,
+            então decidi escrever para você.
+        </p>
+
+        <div class="letters-container">
+
+            <button class="letter" onclick="openLetter(0)">
+                <span>💌</span>
+                <strong>Uma pequena declaração</strong>
+                <small>Abra sua cartinha</small>
+            </button>
+
+            <button class="letter" onclick="openLetter(1)">
+                <span>💌</span>
+                <strong>O quanto você é especial</strong>
+                <small>Abra sua cartinha</small>
+            </button>
+
+            <button class="letter" onclick="openLetter(2)">
+                <span>💌</span>
+                <strong>Se eu pudesse escolher...</strong>
+                <small>Abra sua cartinha</small>
+            </button>
+
+        </div>
+
+        <div class="letter-modal" id="letterModal">
+
+            <div class="letter-content">
+                <button class="close-letter" onclick="closeLetter()">×</button>
+
+                <span class="big-heart">♡</span>
+
+                <h2 id="letterTitle">Minha cartinha</h2>
+
+                <p id="letterText"></p>
+
+                <small>Com todo meu carinho, para você. ♡</small>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

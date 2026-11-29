@@ -1,0 +1,611 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #080d25,
+        #171333,
+        #26153f
+    );
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Estrelas */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 80% 20%, white, transparent),
+        radial-gradient(1px 1px at 50% 60%, white, transparent),
+        radial-gradient(2px 2px at 70% 80%, white, transparent),
+        radial-gradient(1px 1px at 30% 90%, white, transparent);
+    background-size: 250px 250px;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.4;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Cabeçalho */
+
+header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
+
+.logo {
+    color: #e6b8ff;
+    font-size: 24px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #d5c9ec;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #ffb9df;
+}
+
+/* Conteúdo principal */
+
+.home {
+    position: relative;
+    z-index: 1;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.moon {
+    font-size: 85px;
+    margin-bottom: 25px;
+    filter: drop-shadow(0 0 25px #c9a6ff);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.subtitle {
+    color: #d9a8ff;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    max-width: 800px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+h1 span {
+    display: block;
+    color: #e6b8ff;
+}
+
+.declaration {
+    max-width: 600px;
+    color: #d6cee9;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+/* Botão */
+
+.button {
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, #a66bdb, #d47caf);
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    box-shadow: 0 0 25px #bd7ce755;
+    transition: 0.3s;
+}
+
+.button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px #d18af5aa;
+}
+
+.footer-message {
+    margin-top: 55px;
+    color: #a99cbd;
+    font-size: 13px;
+}
+
+/* Corações flutuantes */
+
+.hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #f3a5d0;
+    animation: rise 7s linear forwards;
+    opacity: 0;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    85% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+/* Celulares */
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    .declaration {
+        font-size: 16px;
+    }
+}
+
+/* Página de cartinhas */
+
+.letters-page {
+    position: relative;
+    z-index: 2;
+    min-height: 85vh;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.letters-page h1 {
+    margin: 15px auto;
+}
+
+.letters-description {
+    color: #d6cee9;
+    margin-bottom: 50px;
+    line-height: 1.7;
+}
+
+.letters-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.letter {
+    width: 220px;
+    min-height: 200px;
+    padding: 25px 15px;
+    background: #ffffff12;
+    border: 1px solid #d6a9ff55;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.letter:hover {
+    transform: translateY(-10px);
+    background: #a66bdb35;
+    box-shadow: 0 0 30px #bd7ce755;
+}
+
+.letter span {
+    font-size: 45px;
+}
+
+.letter strong {
+    font-size: 16px;
+}
+
+.letter small {
+    color: #d9b8f5;
+}
+
+/* Janela da cartinha */
+
+.letter-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #050716dd;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.letter-modal.show {
+    display: flex;
+}
+
+.letter-content {
+    position: relative;
+    background: linear-gradient(145deg, #292044, #17152e);
+    border: 1px solid #d9a8ff88;
+    border-radius: 25px;
+    padding: 40px 30px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 0 50px #b779e955;
+    animation: appear 0.4s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.big-heart {
+    font-size: 45px;
+    color: #ffacd9;
+}
+
+.letter-content h2 {
+    color: #e6b8ff;
+    margin: 15px 0;
+}
+
+.letter-content p {
+    color: #eee2fa;
+    line-height: 1.9;
+    margin: 20px 0;
+}
+
+.letter-content small {
+    color: #d9a8ff;
+}
+
+.close-letter {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Página de lembranças */
+
+.memories-page {
+    position: relative;
+    z-index: 2;
+    min-height: 85vh;
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.memories-page h1 {
+    margin: 15px auto;
+}
+
+.memories-description {
+    color: #d6cee9;
+    line-height: 1.8;
+    margin-bottom: 45px;
+}
+
+.memories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.memory-card {
+    background: #ffffff12;
+    border: 1px solid #d6a9ff55;
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: left;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.memory-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #bd7ce755;
+}
+
+.memory-photo {
+    height: 190px;
+    background: linear-gradient(135deg, #493064, #25264b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.memory-photo span {
+    font-size: 65px;
+}
+
+.memory-info {
+    padding: 20px;
+}
+
+.memory-info h3 {
+    color: #e6b8ff;
+    margin-bottom: 12px;
+}
+
+.memory-info p {
+    color: #d6cee9;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.memory-info small {
+    color: #ffb9df;
+}
+
+.memory-footer {
+    margin-top: 45px;
+    color: #d9a8ff;
+}
+
+.memory-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Página do contador */
+
+.time-page {
+    position: relative;
+    z-index: 2;
+    min-height: 85vh;
+    padding: 65px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.time-page h1 {
+    margin: 15px auto;
+}
+
+.time-description {
+    max-width: 550px;
+    color: #d6cee9;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.time-counter {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.time-box {
+    width: 125px;
+    padding: 25px 10px;
+    background: #ffffff12;
+    border: 1px solid #d6a9ff66;
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px #bd7ce722;
+}
+
+.time-box strong {
+    display: block;
+    color: #e6b8ff;
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.time-box span {
+    color: #d6cee9;
+    font-size: 14px;
+}
+
+.time-heart {
+    font-size: 65px;
+    color: #ffacd9;
+    margin: 30px 0 15px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.time-message {
+    color: #e6b8ff;
+    font-size: 21px;
+    max-width: 600px;
+    margin-bottom: 15px;
+}
+
+.time-date {
+    color: #c0add9;
+    font-size: 14px;
+}
+
+@media (max-width: 500px) {
+    .time-box {
+        width: 105px;
+        padding: 20px 8px;
+    }
+
+    .time-box strong {
+        font-size: 30px;
+    }
+}
+/* Surpresa secreta */
+
+.secret-button {
+    margin-top: 25px;
+    background: transparent;
+    border: 1px solid #d6a9ff88;
+    color: #e6b8ff;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.secret-button:hover {
+    background: #ffffff15;
+    box-shadow: 0 0 20px #bd7ce755;
+}
+
+.secret-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: #050716e8;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.secret-modal.show {
+    display: flex;
+}
+
+.secret-content {
+    position: relative;
+    background: linear-gradient(145deg, #302047, #17152e);
+    border: 1px solid #d9a8ff88;
+    border-radius: 25px;
+    padding: 40px 30px;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 0 40px #bd7ce755;
+    animation: appear 0.4s ease;
+}
+
+.secret-content h2 {
+    color: #e6b8ff;
+    margin: 15px 0;
+}
+
+.secret-content p {
+    color: #eee2fa;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.secret-content small {
+    color: #ffb9df;
+}
+
+/* Fotografias estilo Polaroid */
+
+.memory-photo {
+    height: 230px;
+    padding: 10px;
+    background: #f8efff;
+}
+
+.memory-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+    transition: transform 0.4s;
+}
+
+.memory-card:hover .memory-photo img {
+    transform: scale(1.04);
+}
